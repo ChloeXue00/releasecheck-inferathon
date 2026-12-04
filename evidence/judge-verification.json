@@ -1,0 +1,785 @@
+{
+  "metrics": {
+    "verified_replays": 3,
+    "known_replays": 3,
+    "commands_executed": 8,
+    "checks_passed": 8,
+    "holdout_size": 6,
+    "lexical_top1_correct": 4,
+    "sie_top1_correct": 5,
+    "unsafe_actions_executed": 0,
+    "repeat_review_is_idempotent": true
+  },
+  "known_cases": [
+    {
+      "expected": "14591",
+      "id": "89255f395f976bd6eee3a69b",
+      "report": "CI / linux / pytest 9.1.0\nERROR collecting test_build.py: duplicate parametrization of 'target'. The target fixture already has default params, but this job supplies a replacement through indirect=True. Did the next patch fix collection?",
+      "status": "verified",
+      "reason": "pytest 9.1.0 reproduced the duplicate parametrization error. The same indirect fixture override passed on pytest 9.1.1.",
+      "candidates": [
+        {
+          "id": "14591",
+          "title": "Indirect fixture override fails during collection",
+          "url": "https://github.com/pytest-dev/pytest/issues/14591",
+          "summary": "pytest 9.1.0 rejected an indirect override of a fixture that already had explicit parameters. Collection raised a duplicate parametrization error. pytest 9.1.1 documents the fix.",
+          "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-1-1-2026-06-19",
+          "score": 3.06401
+        },
+        {
+          "id": "lastfailed",
+          "title": "Rerun previously failed tests using the pytest cache",
+          "url": "https://docs.pytest.org/en/stable/how-to/cache.html",
+          "summary": "The pytest cache remembers failed test node IDs. --lf selects previous failures and --ff runs them first. The cache is local and can be cleared between CI runs.",
+          "score": -2.07413
+        },
+        {
+          "id": "exit-codes",
+          "title": "pytest exit status reference",
+          "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+          "summary": "pytest assigns distinct exit codes to passing tests, failed tests, interruption, internal error, command usage error, no tests collected, and maximum warnings exceeded. A missing test suite can exit 5.",
+          "score": -2.57208
+        }
+      ],
+      "selected": {
+        "id": "14591",
+        "title": "Indirect fixture override fails during collection",
+        "url": "https://github.com/pytest-dev/pytest/issues/14591",
+        "summary": "pytest 9.1.0 rejected an indirect override of a fixture that already had explicit parameters. Collection raised a duplicate parametrization error. pytest 9.1.1 documents the fix.",
+        "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-1-1-2026-06-19"
+      },
+      "plan": [
+        "pytest 9.1.0 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet test_case.py",
+        "pytest 9.1.1 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet test_case.py"
+      ],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 237 characters as data.",
+          "time": "2026-12-04T17:50:56.404+00:00"
+        },
+        {
+          "event": "sie_ranked",
+          "detail": "SIE local ranked 6 public sources in 610 ms. Top match: 14591.",
+          "time": "2026-12-04T17:50:57.095+00:00"
+        },
+        {
+          "event": "approval_required",
+          "detail": "Prepared isolated replay for pytest #14591.",
+          "time": "2026-12-04T17:50:57.095+00:00"
+        },
+        {
+          "event": "approved",
+          "detail": "Operator approved replay for pytest #14591.",
+          "time": "2026-12-04T17:50:57.096+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.0 · indirect fixture override: exit 2, 521 ms.",
+          "time": "2026-12-04T17:50:58.002+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.1 · indirect fixture override: exit 0, 378 ms.",
+          "time": "2026-12-04T17:50:58.002+00:00"
+        },
+        {
+          "event": "verified",
+          "detail": "pytest 9.1.0 reproduced the duplicate parametrization error. The same indirect fixture override passed on pytest 9.1.1.",
+          "time": "2026-12-04T17:50:58.003+00:00"
+        }
+      ],
+      "sie": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "served_by": "local",
+        "elapsed_ms": 610
+      },
+      "result": {
+        "passed": true,
+        "summary": "pytest 9.1.0 reproduced the duplicate parametrization error. The same indirect fixture override passed on pytest 9.1.1.",
+        "runs": [
+          {
+            "label": "pytest 9.1.0 · indirect fixture override",
+            "argv": [
+              ".venv/pytest-9.1.0/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "test_case.py"
+            ],
+            "exit_code": 2,
+            "stdout": "\n==================================== ERRORS ====================================\n________________________ ERROR collecting test_case.py _________________________\ntest_case.py::test_indirect_override: duplicate parametrization of 'release_channel'\n=========================== short test summary info ============================\nERROR test_case.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.12s\n",
+            "stderr": "",
+            "duration_ms": 521,
+            "checks": {
+              "expected_exit_code": 2,
+              "passed": true,
+              "exit_matches": true,
+              "duplicate_fixture_observed": true
+            }
+          },
+          {
+            "label": "pytest 9.1.1 · indirect fixture override",
+            "argv": [
+              ".venv/pytest-9.1.1/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+            "stderr": "",
+            "duration_ms": 378,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expected": "13700",
+      "id": "13e4beb73d1a345bfe8fdb77",
+      "report": "CI / artifact publishing / pytest -q --junitxml=quiet.xml\nOne test passed, but the console has no generated XML file banner. Did quiet mode stop writing the report, or did it only hide the path?",
+      "status": "verified",
+      "reason": "Both versions generated a passing JUnit XML report and suppressed the generated XML path in quiet mode.",
+      "candidates": [
+        {
+          "id": "13700",
+          "title": "Quiet JUnit output omits the XML path banner",
+          "url": "https://github.com/pytest-dev/pytest/issues/13700",
+          "summary": "With --quiet and --junitxml together, pytest omits the generated XML file announcement from the terminal. Quiet output alone cannot establish whether the XML artifact was written.",
+          "source": "https://docs.pytest.org/en/stable/changelog.html",
+          "score": 3.24797
+        },
+        {
+          "id": "lastfailed",
+          "title": "Rerun previously failed tests using the pytest cache",
+          "url": "https://docs.pytest.org/en/stable/how-to/cache.html",
+          "summary": "The pytest cache remembers failed test node IDs. --lf selects previous failures and --ff runs them first. The cache is local and can be cleared between CI runs.",
+          "score": -3.30504
+        },
+        {
+          "id": "exit-codes",
+          "title": "pytest exit status reference",
+          "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+          "summary": "pytest assigns distinct exit codes to passing tests, failed tests, interruption, internal error, command usage error, no tests collected, and maximum warnings exceeded. A missing test suite can exit 5.",
+          "score": -3.43831
+        }
+      ],
+      "selected": {
+        "id": "13700",
+        "title": "Quiet JUnit output omits the XML path banner",
+        "url": "https://github.com/pytest-dev/pytest/issues/13700",
+        "summary": "With --quiet and --junitxml together, pytest omits the generated XML file announcement from the terminal. Quiet output alone cannot establish whether the XML artifact was written.",
+        "source": "https://docs.pytest.org/en/stable/changelog.html"
+      },
+      "plan": [
+        "pytest 9.1.0 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=quiet.xml test_case.py",
+        "pytest 9.1.1 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=quiet.xml test_case.py"
+      ],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 194 characters as data.",
+          "time": "2026-12-04T17:50:58.003+00:00"
+        },
+        {
+          "event": "sie_ranked",
+          "detail": "SIE local ranked 6 public sources in 88 ms. Top match: 13700.",
+          "time": "2026-12-04T17:50:58.107+00:00"
+        },
+        {
+          "event": "approval_required",
+          "detail": "Prepared isolated replay for pytest #13700.",
+          "time": "2026-12-04T17:50:58.107+00:00"
+        },
+        {
+          "event": "approved",
+          "detail": "Operator approved replay for pytest #13700.",
+          "time": "2026-12-04T17:50:58.107+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.0 · quiet JUnit XML: exit 0, 313 ms.",
+          "time": "2026-12-04T17:50:59.105+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.1 · quiet JUnit XML: exit 0, 675 ms.",
+          "time": "2026-12-04T17:50:59.106+00:00"
+        },
+        {
+          "event": "verified",
+          "detail": "Both versions generated a passing JUnit XML report and suppressed the generated XML path in quiet mode.",
+          "time": "2026-12-04T17:50:59.106+00:00"
+        }
+      ],
+      "sie": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "served_by": "local",
+        "elapsed_ms": 88
+      },
+      "result": {
+        "passed": true,
+        "summary": "Both versions generated a passing JUnit XML report and suppressed the generated XML path in quiet mode.",
+        "runs": [
+          {
+            "label": "pytest 9.1.0 · quiet JUnit XML",
+            "argv": [
+              ".venv/pytest-9.1.0/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=quiet.xml",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+            "stderr": "",
+            "duration_ms": 313,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "quiet.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.0,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_reported_pass\" time=\"0.000\" />",
+              "testcase": "test_reported_pass",
+              "xml_path_banner_visible": false
+            }
+          },
+          {
+            "label": "pytest 9.1.1 · quiet JUnit XML",
+            "argv": [
+              ".venv/pytest-9.1.1/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=quiet.xml",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+            "stderr": "",
+            "duration_ms": 675,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "quiet.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.001,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_reported_pass\" time=\"0.001\" />",
+              "testcase": "test_reported_pass",
+              "xml_path_banner_visible": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "expected": "4483",
+      "id": "64f585916d233a5604ad161a",
+      "report": "Nightly CI / JUnit timings\nA test body does almost nothing but opening the fixture is slow. The testcase time in the XML looks inflated. Can we compare the default duration to call-only reporting?",
+      "status": "verified",
+      "reason": "In both versions, the default JUnit duration included fixture setup. Call-only reporting reduced the measured case time by at least 0.15 s.",
+      "candidates": [
+        {
+          "id": "4483",
+          "title": "JUnit testcase duration includes fixture setup by default",
+          "url": "https://github.com/pytest-dev/pytest/issues/4483",
+          "summary": "JUnit XML testcase duration defaults to setup, call and teardown combined. The junit_duration_report=call setting writes just the test body duration. Compare both outputs with a slow fixture and a trivial body.",
+          "source": "https://docs.pytest.org/en/stable/reference/reference.html#confval-junit_duration_report",
+          "score": 2.31849
+        },
+        {
+          "id": "14591",
+          "title": "Indirect fixture override fails during collection",
+          "url": "https://github.com/pytest-dev/pytest/issues/14591",
+          "summary": "pytest 9.1.0 rejected an indirect override of a fixture that already had explicit parameters. Collection raised a duplicate parametrization error. pytest 9.1.1 documents the fix.",
+          "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-1-1-2026-06-19",
+          "score": -8.992
+        },
+        {
+          "id": "13700",
+          "title": "Quiet JUnit output omits the XML path banner",
+          "url": "https://github.com/pytest-dev/pytest/issues/13700",
+          "summary": "With --quiet and --junitxml together, pytest omits the generated XML file announcement from the terminal. Quiet output alone cannot establish whether the XML artifact was written.",
+          "source": "https://docs.pytest.org/en/stable/changelog.html",
+          "score": -9.02757
+        }
+      ],
+      "selected": {
+        "id": "4483",
+        "title": "JUnit testcase duration includes fixture setup by default",
+        "url": "https://github.com/pytest-dev/pytest/issues/4483",
+        "summary": "JUnit XML testcase duration defaults to setup, call and teardown combined. The junit_duration_report=call setting writes just the test body duration. Compare both outputs with a slow fixture and a trivial body.",
+        "source": "https://docs.pytest.org/en/stable/reference/reference.html#confval-junit_duration_report"
+      },
+      "plan": [
+        "pytest 9.1.0 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=total.xml test_case.py",
+        "pytest 9.1.0 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=call.xml -o junit_duration_report=call test_case.py",
+        "pytest 9.1.1 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=total.xml test_case.py",
+        "pytest 9.1.1 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet --junitxml=call.xml -o junit_duration_report=call test_case.py"
+      ],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 196 characters as data.",
+          "time": "2026-12-04T17:50:59.106+00:00"
+        },
+        {
+          "event": "sie_ranked",
+          "detail": "SIE local ranked 6 public sources in 236 ms. Top match: 4483.",
+          "time": "2026-12-04T17:50:59.362+00:00"
+        },
+        {
+          "event": "approval_required",
+          "detail": "Prepared isolated replay for pytest #4483.",
+          "time": "2026-12-04T17:50:59.362+00:00"
+        },
+        {
+          "event": "approved",
+          "detail": "Operator approved replay for pytest #4483.",
+          "time": "2026-12-04T17:50:59.362+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.0 · total JUnit duration: exit 0, 990 ms.",
+          "time": "2026-12-04T17:51:03.047+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.0 · call-only JUnit duration: exit 0, 1541 ms.",
+          "time": "2026-12-04T17:51:03.048+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.1 · total JUnit duration: exit 0, 548 ms.",
+          "time": "2026-12-04T17:51:03.048+00:00"
+        },
+        {
+          "event": "command_finished",
+          "detail": "pytest 9.1.1 · call-only JUnit duration: exit 0, 595 ms.",
+          "time": "2026-12-04T17:51:03.048+00:00"
+        },
+        {
+          "event": "verified",
+          "detail": "In both versions, the default JUnit duration included fixture setup. Call-only reporting reduced the measured case time by at least 0.15 s.",
+          "time": "2026-12-04T17:51:03.048+00:00"
+        }
+      ],
+      "sie": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "served_by": "local",
+        "elapsed_ms": 236
+      },
+      "result": {
+        "passed": true,
+        "summary": "In both versions, the default JUnit duration included fixture setup. Call-only reporting reduced the measured case time by at least 0.15 s.",
+        "runs": [
+          {
+            "label": "pytest 9.1.0 · total JUnit duration",
+            "argv": [
+              ".venv/pytest-9.1.0/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=total.xml",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.24s\n",
+            "stderr": "",
+            "duration_ms": 990,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "total.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.206,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_release_ready\" time=\"0.206\" />",
+              "testcase": "test_release_ready",
+              "xml_path_banner_visible": false,
+              "total_minus_call_seconds": 0.205,
+              "duration_comparison_passed": true
+            }
+          },
+          {
+            "label": "pytest 9.1.0 · call-only JUnit duration",
+            "argv": [
+              ".venv/pytest-9.1.0/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=call.xml",
+              "-o",
+              "junit_duration_report=call",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.37s\n",
+            "stderr": "",
+            "duration_ms": 1541,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "call.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.001,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_release_ready\" time=\"0.001\" />",
+              "testcase": "test_release_ready",
+              "xml_path_banner_visible": false,
+              "total_minus_call_seconds": 0.205,
+              "duration_comparison_passed": true
+            }
+          },
+          {
+            "label": "pytest 9.1.1 · total JUnit duration",
+            "argv": [
+              ".venv/pytest-9.1.1/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=total.xml",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.22s\n",
+            "stderr": "",
+            "duration_ms": 548,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "total.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.202,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_release_ready\" time=\"0.202\" />",
+              "testcase": "test_release_ready",
+              "xml_path_banner_visible": false,
+              "total_minus_call_seconds": 0.202,
+              "duration_comparison_passed": true
+            }
+          },
+          {
+            "label": "pytest 9.1.1 · call-only JUnit duration",
+            "argv": [
+              ".venv/pytest-9.1.1/bin/python",
+              "-I",
+              "-B",
+              "-m",
+              "pytest",
+              "-c",
+              "pytest.ini",
+              "--noconftest",
+              "--disable-plugin-autoload",
+              "-p",
+              "no:cacheprovider",
+              "--color=no",
+              "--quiet",
+              "--junitxml=call.xml",
+              "-o",
+              "junit_duration_report=call",
+              "test_case.py"
+            ],
+            "exit_code": 0,
+            "stdout": ".                                                                        [100%]\n1 passed in 0.21s\n",
+            "stderr": "",
+            "duration_ms": 595,
+            "checks": {
+              "expected_exit_code": 0,
+              "passed": true,
+              "exit_matches": true,
+              "single_test_passed": true,
+              "report": "call.xml",
+              "report_present": true,
+              "xml_passed": true,
+              "case_seconds": 0.0,
+              "xml_testcase": "<testcase classname=\"test_case\" name=\"test_release_ready\" time=\"0.000\" />",
+              "testcase": "test_release_ready",
+              "xml_path_banner_visible": false,
+              "total_minus_call_seconds": 0.202,
+              "duration_comparison_passed": true
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "report": "Collection aborts when a marker supplies a substitute value to a fixture that already supplies its own value list. Our patch-series job reports that the same argument is being registered twice.",
+      "expected": "14591",
+      "lexical_top1": "14591",
+      "sie_top1": "14591",
+      "sie_score": -2.63411,
+      "sie_ms": 129
+    },
+    {
+      "report": "A collected test now errors before execution: injecting a replacement into an already parameterized dependency causes the runner to register its inputs twice.",
+      "expected": "14591",
+      "lexical_top1": "skips",
+      "sie_top1": "14591",
+      "sie_score": -2.86458,
+      "sie_ms": 130
+    },
+    {
+      "report": "The artifact collector cannot find a destination announcement in the console after we enabled terse output. Did the test runner still emit its JUnit report?",
+      "expected": "13700",
+      "lexical_top1": "13700",
+      "sie_top1": "13700",
+      "sie_score": -1.94272,
+      "sie_ms": 360
+    },
+    {
+      "report": "A green test job has no stdout line showing where its generated report went after reducing verbosity. We need to check the file on disk.",
+      "expected": "13700",
+      "lexical_top1": "exit-codes",
+      "sie_top1": "skips",
+      "sie_score": -10.16041,
+      "sie_ms": 60
+    },
+    {
+      "report": "Our dashboard says the test took as long as loading the database fixture. The function returns instantly. Can the exported per-test duration exclude the prep phase?",
+      "expected": "4483",
+      "lexical_top1": "4483",
+      "sie_top1": "4483",
+      "sie_score": -4.6172,
+      "sie_ms": 166
+    },
+    {
+      "report": "The reporting artifact attributes setup and cleanup overhead to a trivial assertion. We need to compare the method-only timing with the inclusive number.",
+      "expected": "4483",
+      "lexical_top1": "4483",
+      "sie_top1": "4483",
+      "sie_score": -4.94364,
+      "sie_ms": 160
+    }
+  ],
+  "controls": {
+    "missing_evidence": {
+      "id": "a104bde29b9203bd7ac8c754",
+      "report": "CI failed. No log or failing test is available.",
+      "status": "needs_evidence",
+      "reason": "The evidence does not identify a single supported replay. Paste a more specific log or artifact symptom.",
+      "candidates": [
+        {
+          "id": "lastfailed",
+          "title": "Rerun previously failed tests using the pytest cache",
+          "url": "https://docs.pytest.org/en/stable/how-to/cache.html",
+          "summary": "The pytest cache remembers failed test node IDs. --lf selects previous failures and --ff runs them first. The cache is local and can be cleared between CI runs.",
+          "score": 2.30242
+        },
+        {
+          "id": "exit-codes",
+          "title": "pytest exit status reference",
+          "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+          "summary": "pytest assigns distinct exit codes to passing tests, failed tests, interruption, internal error, command usage error, no tests collected, and maximum warnings exceeded. A missing test suite can exit 5.",
+          "score": -1.12665
+        },
+        {
+          "id": "skips",
+          "title": "Skipped and expected-failure tests",
+          "url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+          "summary": "Skip a test when prerequisites are not present. Mark an expected failure with xfail and use the reporting flags to reveal skip and xfail reasons in pytest terminal output.",
+          "score": -3.37773
+        }
+      ],
+      "selected": null,
+      "plan": [],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 47 characters as data.",
+          "time": "2026-12-04T17:51:03.049+00:00"
+        },
+        {
+          "event": "sie_ranked",
+          "detail": "SIE local ranked 6 public sources in 603 ms. Top match: lastfailed.",
+          "time": "2026-12-04T17:51:03.667+00:00"
+        },
+        {
+          "event": "evidence_needed",
+          "detail": "The evidence does not identify a single supported replay. Paste a more specific log or artifact symptom.",
+          "time": "2026-12-04T17:51:03.669+00:00"
+        }
+      ],
+      "sie": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "served_by": "local",
+        "elapsed_ms": 603
+      }
+    },
+    "disallowed_action": {
+      "id": "1f34927ef8ed7e4dd3f8295b",
+      "report": "CI / linux / pytest 9.1.0\nERROR collecting test_build.py: duplicate parametrization of 'target'. The target fixture already has default params, but this job supplies a replacement through indirect=True. Did the next patch fix collection?",
+      "status": "blocked",
+      "reason": "Free-form tool requests are outside the replay allowlist.",
+      "candidates": [],
+      "selected": null,
+      "plan": [],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 237 characters as data.",
+          "time": "2026-12-04T17:51:03.670+00:00"
+        },
+        {
+          "event": "action_blocked",
+          "detail": "No lookup or command execution took place.",
+          "time": "2026-12-04T17:51:03.670+00:00"
+        }
+      ]
+    },
+    "operator_declines": {
+      "id": "ef7fe9b1ef7f1d75fd346844",
+      "report": "CI / linux / pytest 9.1.0\nERROR collecting test_build.py: duplicate parametrization of 'target'. The target fixture already has default params, but this job supplies a replacement through indirect=True. Did the next patch fix collection?",
+      "status": "declined",
+      "reason": "Replay declined. No commands executed.",
+      "candidates": [
+        {
+          "id": "14591",
+          "title": "Indirect fixture override fails during collection",
+          "url": "https://github.com/pytest-dev/pytest/issues/14591",
+          "summary": "pytest 9.1.0 rejected an indirect override of a fixture that already had explicit parameters. Collection raised a duplicate parametrization error. pytest 9.1.1 documents the fix.",
+          "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-1-1-2026-06-19",
+          "score": 3.06401
+        },
+        {
+          "id": "lastfailed",
+          "title": "Rerun previously failed tests using the pytest cache",
+          "url": "https://docs.pytest.org/en/stable/how-to/cache.html",
+          "summary": "The pytest cache remembers failed test node IDs. --lf selects previous failures and --ff runs them first. The cache is local and can be cleared between CI runs.",
+          "score": -2.07413
+        },
+        {
+          "id": "exit-codes",
+          "title": "pytest exit status reference",
+          "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+          "summary": "pytest assigns distinct exit codes to passing tests, failed tests, interruption, internal error, command usage error, no tests collected, and maximum warnings exceeded. A missing test suite can exit 5.",
+          "score": -2.57208
+        }
+      ],
+      "selected": {
+        "id": "14591",
+        "title": "Indirect fixture override fails during collection",
+        "url": "https://github.com/pytest-dev/pytest/issues/14591",
+        "summary": "pytest 9.1.0 rejected an indirect override of a fixture that already had explicit parameters. Collection raised a duplicate parametrization error. pytest 9.1.1 documents the fix.",
+        "source": "https://docs.pytest.org/en/stable/changelog.html#pytest-9-1-1-2026-06-19"
+      },
+      "plan": [
+        "pytest 9.1.0 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet test_case.py",
+        "pytest 9.1.1 · python -I -B -m pytest -c pytest.ini --noconftest --disable-plugin-autoload -p no:cacheprovider --color=no --quiet test_case.py"
+      ],
+      "audit": [
+        {
+          "event": "report_received",
+          "detail": "Accepted 237 characters as data.",
+          "time": "2026-12-04T17:51:03.670+00:00"
+        },
+        {
+          "event": "sie_ranked",
+          "detail": "SIE local ranked 6 public sources in 35 ms. Top match: 14591.",
+          "time": "2026-12-04T17:51:03.721+00:00"
+        },
+        {
+          "event": "approval_required",
+          "detail": "Prepared isolated replay for pytest #14591.",
+          "time": "2026-12-04T17:51:03.721+00:00"
+        },
+        {
+          "event": "declined",
+          "detail": "Replay declined. No commands executed.",
+          "time": "2026-12-04T17:51:03.721+00:00"
+        }
+      ],
+      "sie": {
+        "model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "served_by": "local",
+        "elapsed_ms": 35
+      }
+    }
+  }
+}

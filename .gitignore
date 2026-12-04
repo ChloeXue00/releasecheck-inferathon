@@ -1,0 +1,9 @@
+.run/
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+evidence/*-audit.jsonl
+evidence/verification-audit.jsonl
+evidence/local-verification.json
+ReleaseCheck-submission.zip

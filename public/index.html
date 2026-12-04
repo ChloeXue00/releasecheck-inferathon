@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="google" content="notranslate">
+    <title>ReleaseCheck — Regression Review</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <a class="brand" href="/" aria-label="ReleaseCheck home">
+          <span class="brand-mark" aria-hidden="true">✓</span>
+          <span>ReleaseCheck</span>
+        </a>
+        <span class="environment">Local workspace</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Regression review</h1>
+          <p>Find the matching pytest issue, review the evidence, then approve a local replay.</p>
+        </div>
+        <ol class="workflow" aria-label="Review steps">
+          <li id="step-triage" aria-current="step"><span aria-hidden="true">1</span>Triage</li>
+          <li id="step-approval"><span aria-hidden="true">2</span>Approval</li>
+          <li id="step-verification"><span aria-hidden="true">3</span>Verification</li>
+        </ol>
+      </div>
+
+      <div class="workspace">
+        <section class="panel intake" aria-labelledby="report-heading">
+          <div class="section-head">
+            <h2 id="report-heading">CI report</h2>
+          </div>
+          <div class="panel-body">
+            <fieldset id="scenario-fieldset" class="cases">
+              <legend>Load a historical case</legend>
+              <div id="historical-cases" class="case-list"></div>
+              <p id="cases-message" class="muted" role="status">Loading cases…</p>
+            </fieldset>
+
+            <form id="triage-form">
+              <label for="report">Failure report</label>
+              <textarea id="report" name="report" required rows="6" placeholder="Paste the failing test, observed behavior, or CI log excerpt."></textarea>
+              <p id="requested-action" class="action-request notranslate" translate="no" hidden></p>
+              <button id="triage-button" class="button button-primary" type="submit">Run triage <span aria-hidden="true">→</span></button>
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+            </form>
+
+            <fieldset id="guardrail-fieldset" class="guardrails">
+              <legend>Try a guardrail</legend>
+              <div class="guardrail-list">
+                <button id="weak-evidence" class="button button-quiet" type="button">Missing evidence</button>
+                <button id="untrusted-command" class="button button-quiet" type="button">Unapproved command</button>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="panel review" aria-labelledby="review-heading">
+          <div class="section-head">
+            <h2 id="review-heading">Run review</h2>
+            <span id="run-status" class="pill" role="status">No run</span>
+          </div>
+          <div id="review-content" class="review-content" aria-busy="false">
+            <div class="empty-state">
+              <p class="empty-title">Ready for triage</p>
+              <p>The review will show the SIE ranking, linked sources, and any commands available for approval.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
