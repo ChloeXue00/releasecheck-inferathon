@@ -5,7 +5,7 @@
 
 # ReleaseCheck
 
-Agentic Engineering · Infer-a-thon · Solo entry
+Evidence search and review-gated pytest regression replay
 
 ## Project summary
 
